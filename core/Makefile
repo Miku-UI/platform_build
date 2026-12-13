@@ -6124,6 +6124,10 @@ define misc_boot_size
 $(subst .img,_size,$(1))=$(BOARD_KERNEL$(call to-upper,$(subst boot,,$(subst .img,,$(1))))_BOOTIMAGE_PARTITION_SIZE)
 endef
 
+ifeq ($(BOARD_AVB_ENABLE),true)
+# AVB footer arguments read these files at execution time.
+$(INSTALLED_MISC_INFO_TARGET): $(BUILD_FINGERPRINT_FILE) $(BUILD_SYSTEM_FINGERPRINT_FILE)
+endif
 $(INSTALLED_MISC_INFO_TARGET):
 	rm -f $@
 	$(call pretty,"Target misc_info.txt: $@")

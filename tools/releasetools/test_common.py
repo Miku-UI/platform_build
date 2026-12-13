@@ -1020,6 +1020,17 @@ class CommonUtilsTest(test_utils.ReleaseToolsTestCase):
   def setUp(self):
     self.testdata_dir = test_utils.get_testdata_dir()
 
+  def test_GetRamdiskFormat(self):
+    for flags, expected in [
+        ({}, common.RamdiskFormat.GZ),
+        ({'xz_ramdisks': 'true'}, common.RamdiskFormat.XZ),
+        ({'lz4_ramdisks': 'true'}, common.RamdiskFormat.LZ4),
+        ({'lz4_ramdisks': 'true', 'xz_ramdisks': 'true'},
+         common.RamdiskFormat.LZ4),
+    ]:
+      with self.subTest(flags=flags):
+        self.assertEqual(common.GetRamdiskFormat(flags), expected)
+
   @test_utils.SkipIfExternalToolsUnavailable()
   def test_GetSparseImage_emptyBlockMapFile(self):
     target_files = common.MakeTempFile(prefix='target_files-', suffix='.zip')
